@@ -1,0 +1,16 @@
+digest: c4ae1bc7
+name: dataset
+profile: '{"num_rows": 9982, "num_elements": 129766}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "kt", "required": true}, {"type":
+  "double", "name": "km", "required": true}, {"type": "double", "name": "lt", "required":
+  true}, {"type": "double", "name": "lb", "required": true}, {"type": "double", "name":
+  "kota_Bekasi", "required": true}, {"type": "double", "name": "kota_Bogor", "required":
+  true}, {"type": "double", "name": "kota_Depok", "required": true}, {"type": "double",
+  "name": "kota_Jakarta Barat", "required": true}, {"type": "double", "name": "kota_Jakarta
+  Pusat", "required": true}, {"type": "double", "name": "kota_Jakarta Selatan", "required":
+  true}, {"type": "double", "name": "kota_Jakarta Timur", "required": true}, {"type":
+  "double", "name": "kota_Jakarta Utara", "required": true}, {"type": "double", "name":
+  "kota_Tangerang", "required": true}]}'
+source: '{"tags": {"mlflow.user": "farre", "mlflow.source.name": "modelling.py", "mlflow.source.type":
+  "LOCAL"}}'
+source_type: code

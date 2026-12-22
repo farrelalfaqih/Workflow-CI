@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/farre/Downloads/Workflow-CI/mlruns/0/models/m-dc15dbc59c5f4dffae95213d3be36949/artifacts
+creation_timestamp: 1797671129408
+experiment_id: '0'
+last_updated_timestamp: 1797671138364
+model_id: m-dc15dbc59c5f4dffae95213d3be36949
+model_type: null
+name: model
+source_run_id: 0b3877c994044458ae856172b5d9f3b5
+status: 2
+status_message: null

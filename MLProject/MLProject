@@ -1,0 +1,14 @@
+name: Harga_Rumah_Jabodetabek_CI
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      data_path:
+        type: str
+        default: DataTraining_Rumah_preprocessing/DataTraining_Rumah_preprocessing.csv
+      export_dir:
+        type: str
+        default: ../artifacts/model
+    command: "python modelling.py --data_path {data_path} --export_dir {export_dir}"

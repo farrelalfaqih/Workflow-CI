@@ -1,0 +1,13 @@
+name: harga-rumah-mlflow
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - pandas
+      - numpy
+      - scikit-learn>=1.4
+      - mlflow
+      - matplotlib

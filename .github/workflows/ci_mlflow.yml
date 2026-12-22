@@ -1,0 +1,76 @@
+name: MLflow CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-train:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy "scikit-learn>=1.4" mlflow matplotlib
+
+      - name: Run MLflow Project
+        env:
+          MLFLOW_TRACKING_URI: "file://${{ github.workspace }}/mlruns"
+          MLFLOW_ALLOW_FILE_STORE: "true"
+        run: |
+          mlflow run MLProject --env-manager=local
+
+      - name: Verify exported model artifact
+        run: |
+          python -c "
+          import mlflow.pyfunc, pandas as pd
+          model = mlflow.pyfunc.load_model('artifacts/model')
+          df = pd.read_csv('MLProject/DataTraining_Rumah_preprocessing/DataTraining_Rumah_preprocessing.csv')
+          sample = df.drop(columns=['harga_rupiah']).astype('float64').head(1)
+          pred = model.predict(sample)
+          print('Sample prediction (log1p):', pred)
+          "
+
+      - name: Upload MLflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlflow-model-artifacts
+          path: |
+            artifacts/
+            mlruns/
+
+      - name: Commit and push updated model artifact
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/model artifacts/metrics_latest.json
+          git diff --staged --quiet || (git commit -m "chore: update trained model artifact [skip ci]" && git push)
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image with MLflow
+        run: |
+          IMAGE_REPO="${{ secrets.DOCKERHUB_USERNAME }}/harga-rumah-jabodetabek"
+          mlflow models build-docker -m artifacts/model -n "${IMAGE_REPO}:latest"
+          docker tag "${IMAGE_REPO}:latest" "${IMAGE_REPO}:${{ github.sha }}"
+          docker push "${IMAGE_REPO}:latest"
+          docker push "${IMAGE_REPO}:${{ github.sha }}"

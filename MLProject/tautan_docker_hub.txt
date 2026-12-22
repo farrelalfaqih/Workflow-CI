@@ -1,0 +1,6 @@
+https://hub.docker.com/r/farrelalfaqih/harga-rumah-jabodetabek
+
+Catatan:
+- Docker Hub username: farrelalfaqih (sama dengan GitHub Secret DOCKERHUB_USERNAME).
+- Docker image dibangun dan dipush otomatis oleh workflow GitHub Actions (.github/workflows/ci_mlflow.yml) menggunakan perintah resmi `mlflow models build-docker`.
+- Tag yang tersedia setelah pipeline CI sukses: `:latest` dan `:<commit_sha>`.

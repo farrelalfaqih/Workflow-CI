@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/farre/Downloads/Workflow-CI/mlruns/0/0b3877c994044458ae856172b5d9f3b5/artifacts
+end_time: 1797671146980
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: 0b3877c994044458ae856172b5d9f3b5
+run_name: spiffy-midge-671
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797671120606
+status: 3
+tags: []
+user_id: farre
