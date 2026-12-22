@@ -1,8 +1,8 @@
 {
   "target_transform": "log1p",
   "model_type": "HistGradientBoostingRegressor",
-  "data_path": "C:\\Users\\farre\\Downloads\\Workflow-CI\\MLProject\\DataTraining_Rumah_preprocessing\\DataTraining_Rumah_preprocessing.csv",
-  "export_dir": "C:\\Users\\farre\\Downloads\\Workflow-CI\\artifacts\\model",
+  "data_path": "/home/runner/work/Workflow-CI/Workflow-CI/MLProject/DataTraining_Rumah_preprocessing/DataTraining_Rumah_preprocessing.csv",
+  "export_dir": "/home/runner/work/Workflow-CI/Workflow-CI/artifacts/model",
   "n_train_rows": 39926,
   "n_test_rows": 9982,
   "n_features": 13,
